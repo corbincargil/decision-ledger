@@ -1,6 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+from dotenv import load_dotenv
+import os
+
+# Load environment variables
+load_dotenv()
 
 app = FastAPI()
 
@@ -19,10 +24,15 @@ class Upload(BaseModel):
     prompt_version: str
 
 
-# CORS
+# CORS - using environment variables
+allowed_origins = os.environ.get(
+    'ALLOWED_ORIGINS').split(',')
+
+print(allowed_origins)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

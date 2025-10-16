@@ -20,7 +20,7 @@ Minimal FastAPI server setup.
 3. **Run the server:**
 
    ```bash
-   python main.py
+   fastapi dev main.py
    ```
 
 4. **Access the API:**
