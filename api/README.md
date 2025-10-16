@@ -8,13 +8,13 @@ Minimal FastAPI server setup.
 
    ```bash
    python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   source .venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
 2. **Install dependencies:**
 
    ```bash
-   pip install -r requirements.txt
+   pip install -r api/requirements.txt
    ```
 
 3. **Run the server:**
